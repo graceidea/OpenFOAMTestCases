@@ -1,0 +1,96 @@
+1 Correct snappyHexMesh case structure
+myCase/
+├── 0/
+│   ├── U
+│   ├── p
+│   └── (other fields)
+├── constant/
+│   ├── polyMesh/        (created by blockMesh)
+│   └── triSurface/
+│       └── myTriangle.stl   <-- IMPORTANT
+├── system/
+│   ├── blockMeshDict
+│   ├── snappyHexMeshDict
+│   ├── controlDict
+│   ├── fvSchemes
+│   └── fvSolution
+
+
+//====================
+2 Put your triangle surface in the right place
+-----If you have OBJ
+cd ~/OpenFOAM/ml-13/run/myCase
+mkdir -p constant/triSurface
+cp myTriangle.obj constant/triSurface/
+-----Convert to STL (recommended):
+surfaceConvert \
+  constant/triSurface/myTriangle.obj \
+  constant/triSurface/myTriangle.stl
+
+//====================
+3 Minimal blockMeshDict (background mesh)
+snappyHexMesh always needs blockMesh first, edit system/blockMeshDict
+---------run blockMesh
+
+//====================
+(Optional) Feature edges later
+---------run surfaceFeatureExtract
+
+
+
+//====================
+4 Minimal snappyHexMeshDict
+edit  system/snappyHexMeshDict
+---------run snappyHexMesh -overwrite
+
+//===================
+5 view mesh result
+---------run paraFoam
+
+
+6, verify mesh
+---------run checkMesh
+
+7, display mesh
+---------run paraFoam
+
+
+
+
+8️⃣ How snappyHexMesh actually works (conceptually)
+Internally (applications/utilities/mesh/generation/snappyHexMesh/):
+
+    blockMesh
+        creates background hex mesh
+    Castellation
+        files:
+            snappyHexMesh.C
+            castellatedMesh.C
+        cuts cells using triSurface intersection
+    Snapping
+        files:
+            snappySnapDriver.C
+        moves boundary points onto surface
+    Layering (optional)
+        files:
+            snappyLayerDriver.C
+
+You do NOT need to modify these to run a normal case.
+
+
+
+
+
+
+//=======================
+wmake clean
+wmake
+
+
+cd ~/OpenFOAM/ml-13/run/myCase
+#cd $FOAM_RUN/myCase
+
+
+myTriToSnappy
+myTriToSnappy
+snappyHexMesh -overwrite

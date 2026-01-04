@@ -1,0 +1,164 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+Build  : 13-bbfbc40272e5
+Exec   : snappyHexMesh
+Date   : Jan 03 2026
+Time   : 15:10:43
+Host   : "ml-Latitude-E5470"
+PID    : 4907
+I/O    : uncollated
+Case   : /home/ml/OpenFOAM/ml-13/run/myCase
+nProcs : 1
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+Read mesh in = 0.016322 s
+Reading "snappyHexMeshDict"
+
+
+Overall mesh bounding box  : (-0.501062 -0.50104 -0.500787) (1.50001 1.5 1.50024)
+Relative tolerance         : 1e-06
+Absolute matching distance : 3.46591e-06
+
+Reading refinement surfaces...
+Read refinement surfaces in = 0.000506 s
+
+Reading refinement regions...
+Read refinement regions in = 1.6e-05 s
+
+Reading features...
+Read features in = 1.4e-05 s
+
+
+Determining initial surface intersections
+-----------------------------------------
+
+YL::updateIntersections
+Edge intersection testing:
+    Number of edges             : 10327
+    Number of edges to retest   : 10327
+    Number of intersected edges : 686
+Calculated surface intersections in = 0.020565 s
+
+Initial mesh : cells:2980  faces:10327  points:4558
+Cells per refinement level:
+    0	677
+    1	643
+    2	1660
+
+Adding patches for surface regions
+----------------------------------
+
+YL::PatchType                Region                        
+----- ----                ------                        
+tet:
+
+1     wall                tet                           
+
+Added patches in = 0.000133 s
+
+Selecting distributor none
+Cell selection insidePoints: 1((0.5 0.5 0.5))
+
+Refinement phase
+----------------
+
+Found point (0.5 0.5 0.5) in cell 436 on processor 0
+
+Surface refinement iteration 0
+------------------------------
+
+Marked for refinement due to surface intersection          : 1 cells.
+Determined cells to refine in = 0.016616 s
+Selected for refinement : 1 cells (out of 2980)
+YL::updateIntersections
+Edge intersection testing:
+    Number of edges             : 10354
+    Number of edges to retest   : 87
+    Number of intersected edges : 686
+Refined mesh in = 0.010268 s
+After refinement surface refinement iteration 0 : cells:2987  faces:10354  points:4572
+Cells per refinement level:
+    0	677
+    1	642
+    2	1668
+
+Surface refinement iteration 1
+------------------------------
+
+Marked for refinement due to surface intersection          : 0 cells.
+Determined cells to refine in = 0.000347 s
+Selected for refinement : 0 cells (out of 2987)
+Stopping refining since too few cells selected.
+
+
+Removing mesh beyond surface intersections
+------------------------------------------
+
+Selecting all cells in regions containing any of the points in 1((0.5 0.5 0.5))
+Selected: 2987 cells.
+YL::updateIntersections
+Edge intersection testing:
+    Number of edges             : 10354
+    Number of edges to retest   : 0
+    Number of intersected edges : 686
+
+Shell refinement iteration 0
+----------------------------
+
+Marked for refinement due to distance to explicit features : 0 cells.
+Marked for refinement due to refinement shells             : 0 cells.
+Determined cells to refine in = 0.027282 s
+Selected for internal refinement : 0 cells (out of 2987)
+Stopping refining since too few cells selected.
+
+
+Dangling coarse cells refinement iteration 0
+--------------------------------------------
+
+Determined cells to refine in = 0.000457 s
+Selected for refinement : 0 cells (out of 2987)
+Stopping refining since too few cells selected.
+
+
+Dangling coarse cells refinement iteration 0
+--------------------------------------------
+
+Determined cells to refine in = 0.000254 s
+Selected for refinement : 0 cells (out of 2987)
+Stopping refining since too few cells selected.
+
+
+Splitting mesh at surface intersections
+---------------------------------------
+
+Introducing baffles for 686 faces that are intersected by the surface.
+
+YL::updateIntersections
+Edge intersection testing:
+    Number of edges             : 10362
+    Number of edges to retest   : 2894
+    Number of intersected edges : 694
+Created baffles in = 0.009174 s
+
+
+After introducing baffles : cells:2987  faces:10362  points:4572
+Cells per refinement level:
+    0	677
+    1	642
+    2	1668
+
+Introducing baffles to block off problem cells
+----------------------------------------------
+

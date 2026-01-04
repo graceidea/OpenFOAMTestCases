@@ -1,0 +1,19 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object surfaceFeaturesDict;
+}
+
+surfaces
+(
+    tet
+    {
+        "constant/triSurface/tet.obj";
+
+    }    
+);
+
+includedAngle 150;   // tet edges are sharp
+writeObj yes;

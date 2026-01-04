@@ -1,0 +1,101 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      snappyHexMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Which of the steps to run
+castellatedMesh true;
+snap            true;
+addLayers       false;
+
+
+geometry
+{
+    tet
+    {
+        type triSurfaceMesh;
+	file  "tet.obj";
+    } 
+    
+};
+
+
+castellatedMeshControls
+{
+    // Required: a point INSIDE the background mesh
+    locationInMesh (0.32 0.28 0.32);
+
+    maxLocalCells  200000;
+    maxGlobalCells 400000;
+    minRefinementCells 0;
+    nCellsBetweenLevels 1;
+
+    // Surface refinement
+    refinementSurfaces
+    {
+        tet
+        {
+            level (2 2);
+            patchInfo
+            {
+                type wall;
+            }
+        }
+    }
+
+    // No volume refinement regions
+    refinementRegions    {}
+
+    // No feature edges (tet has sharp edges but OK to skip)
+    features    (
+      // {
+            //file "tet.eMesh";
+            //level 2;
+       // }
+    );
+    
+    resolveFeatureAngle 30;
+    allowFreeStandingZoneFaces false;  // <--- Add this line
+}
+
+snapControls
+{
+  
+    nSmoothPatch 3;
+    tolerance 2.0;
+    nSolveIter 30;
+    nRelaxIter 5;
+    nFeatureSnapIter 10;
+}
+
+addLayersControls{}
+
+/*---------------------------------------------------------------------------*\
+ Mesh quality
+\*---------------------------------------------------------------------------*/
+meshQualityControls
+{
+  
+    maxNonOrtho 65;
+    maxBoundarySkewness 20;
+    maxInternalSkewness 4;
+    maxConcave 80;
+    minVol 1e-13;
+    minTetQuality 1e-9;
+    minArea -1;
+    minTwist 0.02;
+    minDeterminant 0.001;
+    minFaceWeight 0.02;
+    minVolRatio 0.01;
+    minTriangleTwist -1;
+    nSmoothScale 4;
+    errorReduction 0.75;
+  
+}
+debug 0;
+mergeTolerance 1e-6;
+
